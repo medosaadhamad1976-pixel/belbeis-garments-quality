@@ -3,87 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دليل الجودة والسلامة - قسم الملابس الجاهزة | بلبيس الصناعية بنات</title>
+<title>منظومة الجودة والسلامة - قسم الملابس الجاهزة | بلبيس الصناعية بنات</title>
 <style>
-:root{--m:#7a1216;--md:#540b0e;--g:#c59b27;--gl:#fdf8e8;--bg:#f8f6f2}
-*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
-body{background:var(--bg);margin:0;padding:15px;color:#1f2937}
-header{background:linear-gradient(135deg,var(--md),var(--m));color:#fff;padding:20px;border-radius:16px;border-bottom:5px solid var(--g);max-width:1200px;margin:0 auto 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
-.logo{width:95px;height:95px;border-radius:50%;background:#fff;padding:4px;border:3px solid var(--g);object-fit:contain}
-.htext{flex:1;text-align:center;min-width:240px}
-.gov{font-size:.9rem;color:#f3e5ab;font-weight:bold;margin:0}
-h1{margin:6px 0;font-size:1.4rem}
-.dept{margin:4px 0 10px;font-size:1rem}
-.badge-etqan{display:inline-block;background:var(--g);color:var(--md);padding:5px 15px;border-radius:20px;font-size:.85rem;font-weight:bold}
-.toolbar{max-width:1200px;margin:0 auto 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.sbox{flex:1;min-width:260px}
-.sbox input{width:100%;padding:12px 16px;border:2px solid #d1c7b7;border-radius:10px;font-size:.95rem;outline:none}
-.pill{background:#fff;border:1px solid var(--g);color:var(--m);padding:10px 16px;border-radius:10px;font-weight:bold;font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;max-width:1200px;margin:0 auto}
-.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5dec9;border-top:4px solid var(--m);box-shadow:0 4px 10px rgba(0,0,0,.06);display:flex;flex-direction:column}
-.card img{width:100%;height:210px;object-fit:cover;background:#eee;border-bottom:2px solid var(--gl)}
-.cbody{padding:16px;text-align:center;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between}
-.brow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.bc{background:var(--gl);color:var(--m);border:1px solid var(--g);padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:bold}
-.bs{background:#e6f4ea;color:#137333;padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:bold}
-.card h3{margin:0 0 14px;font-size:1.05rem;color:var(--md)}
-.btn{background:linear-gradient(135deg,var(--m),var(--md));color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:.9rem;font-weight:bold;cursor:pointer;width:100%;border-bottom:3px solid var(--g)}
-.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.65);overflow-y:auto;padding:12px}
-.mcontent{background:#fff;margin:15px auto;padding:20px;border-radius:16px;border:3px solid var(--m);max-width:550px;text-align:center}
-.mhead{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--g);padding-bottom:10px;margin-bottom:12px;text-align:right}
-.mhead img{width:60px;height:60px;object-fit:contain}
-.mhinfo{flex:1;padding:0 10px}
-.mhinfo h4{margin:0;color:var(--m);font-size:.95rem}
-.mhinfo p{margin:3px 0 0;font-size:.8rem;color:#555;font-weight:bold}
-.mphoto{width:100%;max-height:220px;object-fit:cover;border-radius:10px;border:2px solid var(--g);margin:10px 0}
-.sec{text-align:right;background:#fdfbf7;padding:10px 14px;border-radius:8px;border-right:4px solid var(--m);margin-bottom:10px;font-size:.88rem;line-height:1.6}
-.sec.gb{border-right-color:var(--g);background:#fffdf5}
-.sec strong{color:var(--md);display:block;margin-bottom:3px}
-.qrbox{border:2px dashed var(--g);border-radius:12px;padding:12px;margin-top:12px}
-.mact{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
-.bclose{background:#64748b;border-bottom:none}
-.bprint{background:var(--g);color:var(--md);border-bottom:none}
-footer{text-align:center;margin-top:30px;padding:15px;color:var(--md);font-size:.85rem;font-weight:bold;border-top:2px solid var(--g);max-width:1200px;margin-left:auto;margin-right:auto}
-@media print{body *{visibility:hidden}.modal,.mcontent,.mcontent *{visibility:visible}.modal{position:absolute;left:0;top:0;background:none;padding:0;width:100%}.mact{display:none}}
+:root { --maroon: #7a1216; --maroon-dark: #540b0e; --gold: #c59b27; --gold-light: #fdf8e8; --bg: #f8f6f2; }
+* { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+body { background-color: var(--bg); margin: 0; padding: 15px; color: #1f2937; }
+header { background: linear-gradient(135deg, var(--maroon-dark), var(--maroon)); color: white; padding: 20px; border-radius: 16px; border-bottom: 5px solid var(--gold); max-width: 1200px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+.header-logo { width: 95px; height: 95px; border-radius: 50%; background: white; padding: 4px; border: 3px solid var(--gold); object-fit: contain; }
+.header-text { flex: 1; text-align: center; min-width: 240px; }
+.gov { font-size: 0.9rem; color: #f3e5ab; font-weight: bold; margin: 0; }
+h1 { margin: 6px 0; font-size: 1.4rem; }
+.dept { margin: 4px 0 10px; font-size: 1rem; }
+.etqan-badge { display: inline-block; background-color: var(--gold); color: var(--maroon-dark); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+.toolbar { max-width: 1200px; margin: 0 auto 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.search-box { flex: 1; min-width: 260px; }
+.search-box input { width: 100%; padding: 12px 16px; border: 2px solid #d1c7b7; border-radius: 10px; font-size: 0.95rem; outline: none; }
+.stats-pill { background: white; border: 1px solid var(--gold); color: var(--maroon); padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 0.9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; max-width: 1200px; margin: 0 auto; }
+.card { background: white; border-radius: 14px; overflow: hidden; border: 1px solid #e5dec9; border-top: 4px solid var(--maroon); box-shadow: 0 4px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+.card img { width: 100%; height: 210px; object-fit: cover; background-color: #eee; border-bottom: 2px solid var(--gold-light); }
+.card-body { padding: 16px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.badges-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.badge-count { background: var(--gold-light); color: var(--maroon); border: 1px solid var(--gold); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+.badge-status { background: #e6f4ea; color: #137333; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+.card h3 { margin: 0 0 14px; font-size: 1.05rem; color: var(--maroon-dark); }
+.btn { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: bold; cursor: pointer; width: 100%; border-bottom: 3px solid var(--gold); }
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.65); overflow-y: auto; padding: 12px; }
+.modal-content { background-color: #fff; margin: 15px auto; padding: 20px; border-radius: 16px; border: 3px solid var(--maroon); max-width: 550px; text-align: center; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 12px; text-align: right; }
+.modal-header img { width: 60px; height: 60px; object-fit: contain; }
+.modal-header-info { flex: 1; padding: 0 10px; }
+.modal-header-info h4 { margin: 0; color: var(--maroon); font-size: 0.95rem; }
+.modal-header-info p { margin: 3px 0 0; font-size: 0.8rem; color: #555; font-weight: bold; }
+.machine-photo { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; border: 2px solid var(--gold); margin: 10px 0; }
+.etqan-section { text-align: right; background: #fdfbf7; padding: 10px 14px; border-radius: 8px; border-right: 4px solid var(--maroon); margin-bottom: 10px; font-size: 0.88rem; line-height: 1.6; }
+.etqan-section.gold-border { border-right-color: var(--gold); background: #fffdf5; }
+.etqan-section strong { color: var(--maroon-dark); display: block; margin-bottom: 3px; }
+.qr-box { border: 2px dashed var(--gold); border-radius: 12px; padding: 12px; margin-top: 12px; }
+.modal-actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.btn-close { background: #64748b; border-bottom: none; }
+.btn-print { background: var(--gold); color: var(--maroon-dark); border-bottom: none; }
+footer { text-align: center; margin-top: 30px; padding: 15px; color: var(--maroon-dark); font-size: 0.85rem; font-weight: bold; border-top: 2px solid var(--gold); max-width: 1200px; margin-left: auto; margin-right: auto; }
+@media print { body * { visibility: hidden; } .modal, .modal-content, .modal-content * { visibility: visible; } .modal { position: absolute; left: 0; top: 0; background: none; padding: 0; width: 100%; } .modal-actions { display: none; } }
 </style>
 </head>
 <body>
 <header>
-<img src="logo.png" onerror="this.onerror=null;this.src='logo.jpg';" alt="شعار المدرسة" class="logo">
-<div class="htext">
+<img src="logo.png" onerror="this.onerror=null; this.src='logo.jpg';" alt="شعار المدرسة" class="header-logo">
+<div class="header-text">
 <p class="gov">محافظة الشرقية — إدارة بلبيس التعليمية</p>
 <h1>مدرسة بلبيس الثانوية الصناعية بنات</h1>
 <p class="dept">قسم الملابس الجاهزة (تعليم مبني على منهجية الجدارات)</p>
-<span class="badge-etqan">★ منظومة الجودة والاعتماد (إتقان) — بطاقات التشغيل والسلامة الرقمية ★</span>
+<span class="etqan-badge">★ منظومة الجودة والاعتماد (إتقان) — بطاقات التشغيل والسلامة الرقمية ★</span>
 </div>
 </header>
 <div class="toolbar">
-<div class="sbox"><input type="text" id="q" placeholder="🔍 ابحث باسم الماكينة أو الجدارة..." onkeyup="flt()"></div>
-<div class="pill">إجمالي المعدات: 17 فئة (59 معدة بالورشة)</div>
+<div class="search-box"><input type="text" id="searchInput" placeholder="🔍 ابحث باسم الماكينة أو الجدارة..." onkeyup="filterMachines()"></div>
+<div class="stats-pill">إجمالي المعدات: 17 فئة (59 معدة بالورشة)</div>
 </div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="machinesGrid"></div>
 <footer>وحدة ضمان الجودة والتدريب بالمدرسة — قسم الملابس الجاهزة | مطابق لمعايير الهيئة المصرية لضمان الجودة والاعتماد (إتقان)</footer>
-<div id="modal" class="modal">
-<div class="mcontent">
-<div class="mact"><button class="btn bprint" onclick="window.print()">🖨️ طباعة البطاقة</button><button class="btn bclose" onclick="cls()">✖ إغلاق</button></div>
-<div class="mhead"><img src="logo.png" onerror="this.onerror=null;this.src='logo.jpg';" alt="شعار"><div class="mhinfo"><h4>مدرسة بلبيس الثانوية الصناعية بنات</h4><p>وحدة ضمان الجودة (إتقان) — بطاقة تعريف وتشغيل معدة</p></div></div>
-<h2 id="mT" style="margin:5px 0;color:var(--m);font-size:1.2rem"></h2>
-<div class="brow"><span id="mC" class="bc"></span><span class="bs">✔ الحالة: جاهزة للتدريب</span></div>
-<img id="mI" class="mphoto" src="" alt="">
-<div class="sec gb"><strong>🎓 الجدارات المهنية المرتبطة بالمعدة:</strong><span id="mG"></span></div>
-<div class="sec"><strong>⚙️ إجراءات التشغيل القياسية (SOP):</strong><span id="mS"></span></div>
-<div class="sec"><strong>🦺 اشتراطات السلامة والصحة المهنية (PPE):</strong><span id="mP"></span></div>
-<div class="sec gb"><strong>🛠️ برنامج الصيانة الدورية والوقائية:</strong><span id="mM"></span></div>
-<div class="qrbox"><strong style="color:var(--m);font-size:.9rem">امسح الرمز للوصول السريع لبطاقة الجودة والسلامة</strong><br><img id="qr" src="" alt="QR" style="width:150px;height:150px;margin-top:8px"></div>
+<div id="machineModal" class="modal">
+<div class="modal-content">
+<div class="modal-actions">
+<button class="btn btn-print" onclick="window.print()">🖨️ طباعة البطاقة</button>
+<button class="btn btn-close" onclick="closeModal()">✖ إغلاق</button>
+</div>
+<div class="modal-header">
+<img src="logo.png" onerror="this.onerror=null; this.src='logo.jpg';" alt="شعار المدرسة">
+<div class="modal-header-info">
+<h4>مدرسة بلبيس الثانوية الصناعية بنات</h4>
+<p>وحدة ضمان الجودة (إتقان) — بطاقة تعريف وتشغيل معدة</p>
+</div>
+</div>
+<h2 id="mTitle" style="margin: 5px 0; color: var(--maroon); font-size: 1.2rem;"></h2>
+<div class="badges-row">
+<span id="mCount" class="badge-count"></span>
+<span class="badge-status">✔ الحالة: جاهزة للتدريب</span>
+</div>
+<img id="mImg" class="machine-photo" src="" alt="">
+<div class="etqan-section gold-border"><strong>🎓 الجدارات المهنية المرتبطة بالمعدة:</strong><span id="mComp"></span></div>
+<div class="etqan-section"><strong>⚙️ إجراءات التشغيل القياسية (SOP):</strong><span id="mSop"></span></div>
+<div class="etqan-section"><strong>🦺 اشتراطات السلامة والصحة المهنية (PPE):</strong><span id="mSaf"></span></div>
+<div class="etqan-section gold-border"><strong>🛠️ برنامج الصيانة الدورية والوقائية:</strong><span id="mMnt"></span></div>
+<div class="qr-box">
+<strong style="color: var(--maroon); font-size: 0.9rem;">امسح الرمز للوصول السريع لبطاقة الجودة والسلامة</strong><br>
+<img id="qrImg" src="" alt="QR Code" style="width:150px; height:150px; margin-top:8px;">
+</div>
 </div>
 </div>
 <script>
-const D=[
-[1,"ماكينة خياطة إبرة واحدة سان ستار (SunStar)","العدد: 10 ماكينات","images/sunstar_1needle.jpg","تنفيذ الحياكات الأساسية والوصلات المستقيمة والمنحنية وتجميع أجزاء الملابس.","التأكد من سلامة اللضم، ضبط طول الغرزة حسب سمك القماش، والتجربة على عينة.","إحكام غطاء الرأس (الحجاب)، ارتداء حذاء مغلق، وجود واقي الإبرة، وفصل التيار عند اللضم.","تنظيف بيت المكوك والأسنان من الوبر يومياً، ومراجعة منسوب الزيت أسبوعياً."],
-[2,"ماكينة خياطة سريعة إبرة واحدة سيروبا (SIRUBA)","العدد: ضمن الخياطة السريعة","images/siruba_1needle.jpg","حياكة خطوط الإنتاج السريعة وتنفيذ الدرزات المقفولة لمختلف الأقمشة.","فحص نافذة بيان الزيت فور التشغيل، ضبط شد الخيط، والالتزام بالسرعة المناسبة.","تثبيت واقي السير والإبرة، عدم وضع اليد في مسار الدواس، وفصل الكهرباء بعد التدريب.","إزالة بقايا الخيوط من حول الكروشيه يومياً، وتغيير الزيت الدوري."],
-[3,"ماكينة خياطة سريعة إبرة واحدة جوكي (JUKI)","العدد: ضمن الخياطة السريعة","images/juki_1needle.jpg","تنفيذ عمليات التجميع والتركيب الدقيقة للقطع الملبسية وفق مواصفات الجودة.","مراجعة رقم الإبرة المناسب للخامة، لضم الخيط وفق الدليل، وضبط ضغط الدواس.","الالتزام بمهمات الوقاية الشخصية، عدم التشغيل بدون غطاء السير، وفصل التيار للصيانة.","تنظيف مجرى الخيط وبيت المكوك يومياً، والتأكد من انسيابية عمود الإبرة."],
-[4,"ماكينة خياطة سريعة أوتوماتيك (JUKI Auto)","العدد: 2 ماكينة","images/juuk_auto.jpg","التشغيل الإلكتروني المتقدم (قص الخيط التلقائي، الفرماتورة الإلكترونية، ورفع الدواس).","ضبط لوحة التحكم الرقمية، والتأكد من عمل مستشعر قص الخيط.","الحذر من سكين قص الخيط أسفل البلاك، وفصل التيار قبل تنظيف المنطقة السفلية.","تنظيف شفرة القص الأوتوماتيكي وبيت المكوك يومياً، وفحص لوحة التحكم."],
-[5,"ماكينة خياطة سريعة كلاسيك (Singer)","العدد: 7 ماكينات","images/singer_classic.jpg","التدريب الأساسي على التحكم في الدواسة وسرعة الحياكة وتنفيذ العينات الأولية.","فحص سير النقل والموتور قبل التشغيل، لضم الماكينة والتأكد من انتظام الغرزة.","التأكد من سلامة الكابلات الأرضية ودواسة القدم، وإبعاد الملابس الفضفاضة عن السير.","تزييت نقاط التزييت اليدوية بانتظام، وتنظيف جسم الماكينة وبيت المكوك يومياً."],
-[6,"ماكينة خياطة سريعة إبرتين سيروبا (SIRUBA)","العدد: 5 ماكينات","images/siruba_2needle.jpg","تنفيذ خطوط الخياطة المتوازية المزدوجة (الشيمات، الكمر، الجينز، وخطوط الزينة).","لضم الإبرتين بدقة دون تداخل، وضبط توازن الشد بين الإبرة اليمنى واليسرى.","فصل التيار الكهربائي تماماً عند ضبط المسافة بين الإبرتين أو تغيير أي إبرة.","تنظيف الكروشيه المزدوج يومياً، ومراقبة نافذة ضخ الزيت العلوية باستمرار."],
-[7,"ماكينة أوفر لوك 3 فتلة (GRACEFUL)","العدد: 1 ماكينة","images/overlock_3thread.jpg","تنظيف حواف الأقمشة الداخلية لمنع التنسيل وتحسين المظهر النهائي للمنتج.","مراجعة مسار خيط الإبرة والكروشيه العلوي والسفلي، وضبط عرض غرزة السرفلة.","إغلاق الغطاء الأمامي لبيت الكروشيه قبل التشغيل، والحذر من سكين القص الجانبية.","إزالة الوبر المتراكم حول السكين والكروشيهات يومياً، ومراجعة مستوى الزيت."],
-[8,"ماكينة أوفر لوك 4 فتلة سان ستار (SunStar)","العدد: 7 ماكينات","images/overlock_4thread.jpg","تجميع وحياكة الأقمشة المطاطية والتريكو مع تنظيف الحواف في خطوة واحدة.","ضبط التغذية التفاضلية لمنع تموج القماش، وفحص حدة سكين القص.","التأكد من وجود الواقي الشفاف للعين والإبر، وفصل الكهرباء عند لضم الكروشيهات.","تنظيف مجرى القص والوبر يومياً بالفرشاة، وفحص منسوب زيت التزييت."],
+const machines = [
+{ id: 1, name: "ماكينة خياطة إبرة واحدة سان ستار (SunStar)", count: "العدد: 10 ماكينات", img: "images/sunstar_1needle.jpg", comp: "تنفيذ الحياكات الأساسية والوصلات المستقيمة والمنحنية وتجميع أجزاء الملابس.", sop: "التأكد من سلامة اللضم، ضبط طول الغرزة حسب سمك القماش، والتجربة على عينة.", saf: "إحكام غطاء الرأس (الحجاب)، ارتداء حذاء مغلق، وجود واقي الإبرة، وفصل التيار عند اللضم.", mnt: "تنظيف بيت المكوك والأسنان من الوبر يومياً، ومراجعة منسوب الزيت أسبوعياً." },
+{ id: 2, name: "ماكينة خياطة سريعة إبرة واحدة سيروبا (SIRUBA)", count: "العدد: ضمن الخياطة السريعة", img: "images/siruba_1needle.jpg", comp: "حياكة خطوط الإنتاج السريعة وتنفيذ الدرزات المقفولة لمختلف الأقمشة.", sop: "فحص نافذة بيان الزيت فور التشغيل، ضبط شد الخيط، والالتزام بالسرعة المناسبة.", saf: "تثبيت واقي السير والإبرة، عدم وضع اليد في مسار الدواس، وفصل الكهرباء بعد التدريب.", mnt: "إزالة بقايا الخيوط من حول الكروشيه يومياً، وتغيير الزيت الدوري." },
+{ id: 3, name: "ماكينة خياطة سريعة إبرة واحدة جوكي (JUKI)", count: "العدد: ضمن الخياطة السريعة", img: "images/juki_1needle.jpg", comp: "تنفيذ عمليات التجميع والتركيب الدقيقة للقطع الملبسية وفق مواصفات الجودة.", sop: "مراجعة رقم الإبرة المناسب للخامة، لضم الخيط وفق الدليل، وضبط ضغط الدواس.", saf: "الالتزام بمهمات الوقاية الشخصية، عدم التشغيل بدون غطاء السير، وفصل التيار للصيانة.", mnt: "تنظيف مجرى الخيط وبيت المكوك يومياً، والتأكد من انسيابية عمود الإبرة." },
+{ id: 4, name: "ماكينة خياطة سريعة أوتوماتيك (JUKI Auto)", count: "العدد: 2 ماكينة", img: "images/juuk_auto.jpg", comp: "التشغيل الإلكتروني المتقدم (قص الخيط التلقائي، الفرماتورة الإلكترونية، ورفع الدواس).", sop: "ضبط لوحة التحكم الرقمية، والتأكد من عمل مستشعر قص الخيط.", saf: "الحذر من سكين قص الخيط أسفل البلاك، وفصل التيار قبل تنظيف المنطقة السفلية.", mnt: "تنظيف شفرة القص الأوتوماتيكي وبيت المكوك يومياً، وفحص لوحة التحكم." },
