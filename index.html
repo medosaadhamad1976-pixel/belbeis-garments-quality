@@ -1,157 +1,270 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وحدة ضمان الجودة | معدات الملابس الجاهزة - بلبيس بنات</title>
-<style>
-body{font-family:Tahoma,sans-serif;background:#f4f6f9;margin:0;color:#222}
-header{background:#1b4f72;color:#fff;padding:18px;text-align:center}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px}
-.stat{background:#fff;padding:12px 20px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.1);text-align:center}
-.stat b{font-size:22px;color:#1b4f72;display:block}
-.filters{text-align:center;margin:15px}
-button{background:#1b4f72;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;margin:3px}
-button.active,button:hover{background:#117a65}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px;padding:15px;max-width:1200px;margin:auto}
-.card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,.08);text-align:center}
-.card img{width:100%;height:170px;object-fit:cover;border-radius:6px;background:#eee}
-.badge{background:#d4efdf;color:#145a32;padding:3px 8px;border-radius:12px;font-size:12px}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);overflow:auto;padding:20px;z-index:99}
-.mbox{background:#fff;max-width:600px;margin:auto;padding:20px;border-radius:10px}
-footer{background:#1b4f72;color:#fff;text-align:center;padding:15px;margin-top:20px;font-size:14px}
-#printArea{display:none}
-@media print{.no-print{display:none!important}#printArea{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.qr-item{border:1px dashed #333;padding:8px;text-align:center;page-break-inside:avoid}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة الجودة والسلامة المهنية - قسم الملابس الجاهزة | مدرسة بلبيس الصناعية بنات</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://cloudflare.com"></script>
+    <style>
+        :root {
+            --maroon: #7a1216;
+            --maroon-dark: #540b0e;
+            --gold: #c59b27;
+            --gold-light: #fdf8e8;
+            --bg: #f8f6f2;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+        }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg); margin: 0; padding: 15px; color: var(--text-dark); }
+
+        /* الهيدر الرسمي بهوية المدرسة وإتقان */
+        header {
+            background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            border-bottom: 5px solid var(--gold);
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 15px rgba(122, 18, 22, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header-logo {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: white;
+            padding: 4px;
+            border: 3px solid var(--gold);
+            object-fit: contain;
+        }
+        .header-text { flex: 1; text-align: center; min-width: 240px; }
+        .header-text .gov { font-size: 0.9rem; color: #f3e5ab; font-weight: 600; margin: 0; }
+        .header-text h1 { margin: 4px 0; font-size: 1.45rem; font-weight: 800; }
+        .header-text .dept { margin: 4px 0 8px; font-size: 1rem; color: #ffffff; font-weight: 600; }
+        .etqan-badge {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--maroon-dark);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        /* شريط البحث والإحصائيات */
+        .toolbar {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .search-box { flex: 1; min-width: 260px; }
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #d1c7b7;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: white;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--maroon); }
+        .stats-pill {
+            background: white;
+            border: 1px solid var(--gold);
+            color: var(--maroon);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* شبكة البطاقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e5dec9;
+            border-top: 4px solid var(--maroon);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(122, 18, 22, 0.14); }
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: #eee;
+            border-bottom: 2px solid var(--gold-light);
+        }
+        .card-body { padding: 16px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .badges-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .badge-count {
+            background: var(--gold-light);
+            color: var(--maroon);
+            border: 1px solid var(--gold);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .badge-status {
+            background: #e6f4ea;
+            color: #137333;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .card h3 { margin: 0 0 14px; font-size: 1.05rem; color: var(--maroon-dark); font-weight: 700; }
+        .btn {
+            background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            border-bottom: 3px solid var(--gold);
+        }
+        .btn:hover { opacity: 0.92; }
+
+        /* نافذة بطاقة الجودة والـ QR */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            overflow-y: auto;
+            padding: 12px;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 15px auto;
+            padding: 20px;
+            border-radius: 16px;
+            border: 3px solid var(--maroon);
+            max-width: 560px;
+            text-align: center;
+            position: relative;
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+        .modal-header img { width: 58px; height: 58px; object-fit: contain; }
+        .modal-header-info { flex: 1; padding: 0 10px; }
+        .modal-header-info h4 { margin: 0; color: var(--maroon); font-size: 0.95rem; }
+        .modal-header-info p { margin: 2px 0 0; font-size: 0.8rem; color: #555; font-weight: 600; }
+
+        .machine-photo {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            margin: 10px 0;
+        }
+        .etqan-section {
+            text-align: right;
+            background: #fdfbf7;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border-right: 4px solid var(--maroon);
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        .etqan-section.gold-border { border-right-color: var(--gold); background: #fffdf5; }
+        .etqan-section strong { color: var(--maroon-dark); display: block; margin-bottom: 3px; font-size: 0.92rem; }
+
+        .qr-box {
+            border: 2px dashed var(--gold);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            background: white;
+        }
+        #qrcode { display: flex; justify-content: center; margin: 8px 0; }
+        .modal-actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+        .btn-close { background: #64748b; border-bottom: none; }
+        .btn-print { background: var(--gold); color: var(--maroon-dark); border-bottom: none; }
+        .url-text { font-size: 0.72rem; color: #666; word-break: break-all; }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: var(--maroon-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-top: 2px solid var(--gold);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            .modal, .modal-content, .modal-content * { visibility: visible; }
+            .modal { position: absolute; left: 0; top: 0; background: none; padding: 0; width: 100%; }
+            .modal-content { border: 2px solid var(--maroon); margin: 0; max-width: 100%; box-shadow: none; }
+            .modal-actions { display: none; }
+        }
+    </style>
 </head>
 <body>
-<header class="no-print">
-  <h2>مدرسة بلبيس الثانوية الصناعية بنات</h2>
-  <p>وحدة ضمان الجودة | منظومة التتبع الرقمي QR لمعدات قسم الملابس الجاهزة</p>
-</header>
-<div class="stats no-print">
-  <div class="stat"><b>59</b>إجمالي المعدات المصورة</div>
-  <div class="stat"><b>35</b>ماكينات الحياكة</div>
-  <div class="stat"><b>14</b>ماكينات الأوفرلوك</div>
-  <div class="stat"><b>10</b>تخصصي وقص وكي وفحص</div>
-</div>
-<div class="filters no-print">
-  <button class="active" onclick="render('all',this)">الكل (59)</button>
-  <button onclick="render('حياكة',this)">حياكة (35)</button>
-  <button onclick="render('أوفرلوك',this)">أوفرلوك (14)</button>
-  <button onclick="render('تخصصي',this)">عراوي/أزرار/أورليه (6)</button>
-  <button onclick="render('تجهيز',this)">قص وكي وفحص (4)</button>
-  <button style="background:#922b21" onclick="printAll()">🖨 طباعة جميع ملصقات QR (59)</button>
-</div>
-<div id="app" class="grid no-print"></div>
-<div id="printArea"></div>
-<div id="modal" class="no-print" onclick="if(event.target==this)this.style.display='none'">
-  <div class="mbox" id="mbody"></div>
-</div>
-<footer class="no-print">
-  مشرفة القسم: أ/ انتصار محمود محمود | رئيس القسم: أ/ علي متولي | وكيل المدرسة: أ/ نادية عواد<br>
-  معايير الجودة والاعتماد (هيئة إتقان) — إدارة بلبيس التعليمية
-</footer>
-<script>
-const qrApi="https:"+"//api.qrserver."+"com/v1/create-qr-code/?size=140x140&data=";
-const raw=[
-[1,"140202358","ماكينة خياطة سريعة","حياكة","1","2012/10/21","juki_1needle.jpg"],
-[2,"140202513","ماكينة خياطة سريعة","حياكة","19","1995/1/23","juki_1needle.jpg"],
-[3,"140202583","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[4,"140202584","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[5,"140202585","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[6,"140202586","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[7,"140202587","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[8,"140202588","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[9,"140202589","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[10,"140202590","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[11,"140202591","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[12,"140202592","حياكة إبرة واحدة سان ستار","حياكة","5","2007/12/21","juuk_auto.jpg"],
-[13,"140202599","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[14,"1402025600","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[15,"1402025601","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[16,"1402025602","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[17,"1402025603","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[18,"140202650","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[19,"140202651","ماكينة خياطة سريعة","حياكة","32","1991/12/23","singer_classic.jpg"],
-[20,"140202652","ماكينة خياطة سريعة إبرة واحدة","حياكة","18","1999/4/10","singer_classic.jpg"],
-[21,"140202653","ماكينة خياطة سريعة إبرة واحدة","حياكة","18","1999/4/10","singer_classic.jpg"],
-[22,"140202654","حياكة إبرة واحدة غرزة مقفولة","حياكة","2","2011/1/11","siruba_1needle.jpg"],
-[23,"140202655","حياكة إبرة واحدة غرزة مقفولة","حياكة","2","2011/1/11","siruba_1needle.jpg"],
-[24,"140202656","حياكة إبرة واحدة غرزة مقفولة","حياكة","2","2011/1/11","siruba_1needle.jpg"],
-[25,"140202657","حياكة إبرة واحدة غرزة مقفولة","حياكة","2","2011/1/11","siruba_1needle.jpg"],
-[26,"140202658","حياكة إبرة واحدة غرزة مقفولة","حياكة","2","2011/1/11","siruba_1needle.jpg"],
-[27,"140202644","حياكة إبرة واحدة غرزة مقفولة","حياكة","6","2007/12/21","siruba_1needle.jpg"],
-[28,"14022702","ماكينة خياطة سريعة أوتوماتيك","حياكة","1","2024/7/29","siruba_1needle.jpg"],
-[29,"14022743","ماكينة خياطة سريعة أوتوماتيك","حياكة","1","2024/7/29","siruba_1needle.jpg"],
-[30,"14022368","ماكينة خياطة سريعة","حياكة","1","2012/7/21","siruba_1needle.jpg"],
-[31,"140202639","حياكة سريعة إبرتين غرزة مقفولة","حياكة","1","2012/10/21","siruba_2needle.jpg"],
-[32,"140202641","حياكة سريعة إبرتين غرزة مقفولة","حياكة","1","2012/10/21","siruba_2needle.jpg"],
-[33,"140202642","حياكة سريعة إبرتين غرزة مقفولة","حياكة","1","2012/10/21","siruba_2needle.jpg"],
-[34,"140202643","ماكينة خياطة سريعة إبرتين","حياكة","1","2012/10/21","siruba_2needle.jpg"],
-[35,"140202649","ماكينة خياطة إبرتين غرزة سلسلة","حياكة","9","2012/9/2","siruba_2needle.jpg"],
-[36,"1403002310","ماكينة أوفرلوك 3 فتلة","أوفرلوك","6","2019/9/29","overlock_3thread.jpg"],
-[37,"1403002431","ماكينة أوفرلوك 4 فتلة","أوفرلوك","6","2007/12/21","overlock_4thread.jpg"],
-[38,"1403002432","ماكينة أوفرلوك 4 فتلة","أوفرلوك","6","2007/12/21","overlock_4thread.jpg"],
-[39,"1403002433","ماكينة أوفرلوك 4 فتلة","أوفرلوك","6","2007/12/21","overlock_4thread.jpg"],
-[40,"1403002434","ماكينة أوفرلوك 4 فتلة","أوفرلوك","6","2007/12/21","overlock_4thread.jpg"],
-[41,"1403002435","ماكينة أوفرلوك 4 فتلة","أوفرلوك","6","2007/12/21","overlock_4thread.jpg"],
-[42,"1403002421","ماكينة أوفرلوك 5 فتلة","أوفرلوك","6","2007/12/21","overlock_5thread.jpg"],
-[43,"1403002422","ماكينة أوفرلوك 5 فتلة","أوفرلوك","6","2007/12/21","overlock_5thread.jpg"],
-[44,"1403002423","ماكينة أوفرلوك 5 فتلة","أوفرلوك","6","2007/12/21","overlock_5thread.jpg"],
-[45,"1403002424","ماكينة أوفرلوك 5 فتلة","أوفرلوك","6","2007/12/21","overlock_5thread.jpg"],
-[46,"1403002425","ماكينة أوفرلوك 5 فتلة","أوفرلوك","6","2007/12/21","overlock_5thread.jpg"],
-[47,"1403002438","ماكينة أوفرلوك 5 فتلة","أوفرلوك","1","2012/10/21","overlock_5thread.jpg"],
-[48,"1403002405","أوفرلوك 1/2 أوتوماتيك 4 فتلة","أوفرلوك","6","2007/12/19","overlock_5thread.jpg"],
-[49,"14022484","أوفرلوك 1/2 أوتوماتيك 4 فتلة","أوفرلوك","1","2024/7/29","overlock_5thread.jpg"],
-[50,"14005002302","ماكينة عراوي برازر","تخصصي","9","1992/10/21","buttonhole_brother.jpg"],
-[51,"14005002321","ماكينة عراوي سان ستار","تخصصي","6","2007/12/21","buttonhole_sunstar.jpg"],
-[52,"14007002321","ماكينة قص شريط كهربائي","تجهيز","7","2007/12/21","strip_cutter.jpg"],
-[54,"1409002307","ماكينة تركيب أزرار سان ستار","تخصصي","7","2007/12/21","button_attach_sunstar.jpg"],
-[55,"140202308","ماكينة فارماتورا إبرة واحدة","تخصصي","9","2012/9/4","bartack_siruba.jpg"],
-[56,"1513002314","ماكينة أورليه سان ستار","تخصصي","5","2007/12/31","coverstitch_sunstar.jpg"],
-[57,"1513002315","ماكينة أورليه سان ستار","تخصصي","5","2007/12/31","coverstitch_sunstar.jpg"],
-[58,"1734002302","ماكينة كي الأقمشة","تجهيز","6","1999/2/2","steam_iron.jpg"],
-[59,"1734002306","ماكينة كي الأقمشة","تجهيز","14","2008/6/26","steam_iron.jpg"],
-[60,"—","جهاز فحص الأقمشة","تجهيز","—","—","fabric_inspector.jpg"]
-];
 
-function render(cat,btn){
-  if(btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-  const list=cat==='all'?raw:raw.filter(x=>x[3]===cat);
-  document.getElementById('app').innerHTML=list.map(m=>`
-    <div class="card">
-      <img src="${m[6]}" alt="${m[2]}">
-      <p><span class="badge">م: ${m[0]} | كود: ${m[1]}</span></p>
-      <h4>${m[2]}</h4>
-      <button onclick="openCard(${m[0]})">عرض البطاقة والـ QR</button>
-    </div>`).join('');
-}
-function openCard(id){
-  const m=raw.find(x=>x[0]===id); if(!m)return;
-  const url=encodeURIComponent(location.origin+location.pathname+"?id="+m[0]);
-  document.getElementById('mbody').innerHTML=`
-    <button onclick="document.getElementById('modal').style.display='none'">✖ إغلاق</button>
-    <button onclick="window.print()">🖨 طباعة البطاقة</button>
-    <h3>م (${m[0]}): ${m[2]}</h3>
-    <img src="${m[6]}" style="width:100%;max-height:240px;object-fit:contain">
-    <p><b>رقم العهدة:</b> ${m[1]} | <b>إذن رقم:</b> ${m[4]} | <b>التاريخ:</b> ${m[5]}</p>
-    <p><b>السلامة:</b> فصل التيار عند اللضم والصيانة والتأكد من واقي الإبرة.</p>
-    <p><b>الصيانة:</b> تنظيف الوبر يومياً ومراجعة مستوى الزيت أسبوعياً.</p>
-    <div style="text-align:center;margin:10px"><img src="${qrApi+url}" width="140" height="140"></div>
-    <small>${decodeURIComponent(url)}</small>`;
-  document.getElementById('modal').style.display='block';
-}
-function printAll(){
-  const area=document.getElementById('printArea');
-  area.innerHTML=raw.map(m=>{
-    const u=encodeURIComponent(location.origin+location.pathname+"?id="+m[0]);
-    return `<div class="qr-item"><b>م:${m[0]} - ${m[2]}</b><div style="margin:5px"><img src="${qrApi+u}" width="95" height="95"></div><small>${m[1]}</small></div>`;
-  }).join('');
-  setTimeout(()=>window.print(),1500);
-}
-render('all');
-const qid=new URLSearchParams(location.search).get('id');
-if(qid)openCard(Number(qid));
-</script>
-</body>
-</html>
+<header>
+    <img src="logo.png" onerror="this.onerror=null; this.src='logo.jpg';" alt="شعار مدرسة بلبيس الصناعية بنات" class="header-logo">
+    <div class="header-text">
+        <p class="gov">محافظة الشرقية — إدارة بلبيس التعليمية</p>
+        <h1>مدرسة بلبيس الثانوية الصناعية بنات</h1>
+        <p class="dept">قسم الملابس الجاهزة (تعليم مبني على منهجية الجدارات)</p>
+        <span class="etqan-badge">★ منظومة الجودة والاعتماد (إتقان) — بطاقات التشغيل والسلامة الرقمية ★</span>
+    </div>
+</header>
+
+<div class="toolbar">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث باسم الماكينة، الماركة، أو الجدارة..." onkeyup="filterMachines()">
+    </div>
+    <div class="stats-pill">إجمالي فئات المعدات: 17 فئة (59 معدة بالورشة)</div>
+</div>
+
+<div class="grid" id="machinesGrid"></div>
+
+<footer>
+    وحدة ضمان الجودة والتدريب بالمدرسة — قسم الملابس الجاهزة | مطابق لمعايير الهيئة المصرية لضمان الجودة والاعتماد (إتقان)
+</footer>
+
+<div id="machineModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-actions">
