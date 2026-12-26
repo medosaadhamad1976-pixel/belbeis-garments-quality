@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وحدة ضمان الجودة | معدات برنامج الملابس الجاهزة - مدرسة بلبيس الصناعية بنات</title>
+  <style>
+    :root {
+      --primary: #7a1c24;
+      --primary-dark: #541016;
+      --primary-light: #fdf2f3;
+      --accent: #c59b27;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --bg-body: #f4f6f9;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --success: #15803d;
+      --warning: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 20px 16px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .header-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .school-info h1 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .school-info p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .badge-etqan {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .badge-etqan strong {
+      display: block;
+      color: #fde68a;
+      font-size: 0.95rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1150px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-right: 4px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .stat-card .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls */
+    .controls-box {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-gold:hover {
+      background: #a8821d;
+    }
+
+    /* Machine Grid */
+    .machines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .machine-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .machine-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 175px;
+      background: #f3f4f6;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-thumb .fallback-icon {
+      font-size: 2.5rem;
+      color: #9ca3af;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-thumb .fallback-icon span {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .card-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .seq-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .cat-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .machine-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .machine-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .machine-meta div {
+      margin-bottom: 3px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 8px;
+      font-size: 0.84rem;
+    }
+
+    /* Single Machine Detail View */
+    #detail-view {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .detail-banner {
+      background: var(--primary-light);
+      padding: 18px 20px;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-banner h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    .detail-body {
+      padding: 20px;
+    }
+
+    .detail-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 20px;
+      margin-bottom: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .detail-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-photo-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f9fafb;
+      text-align: center;
+    }
+
+    .detail-photo-box img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-photo-caption {
+      padding: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table th, .info-table td {
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      text-align: right;
+      font-size: 0.92rem;
+    }
+
+    .info-table th {
+      background: #f9fafb;
+      width: 38%;
+      color: var(--primary-dark);
+    }
+
+    .section-box {
+      background: #f9fafb;
+      border-right: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-box.safety {
+      border-right-color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .section-box.maint {
+      border-right-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .section-box h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .section-box ul {
+      padding-right: 20px;
+      font-size: 0.9rem;
+    }
+
+    .section-box li {
+      margin-bottom: 5px;
+    }
+
+    .qr-preview-box {
+      text-align: center;
+      padding: 18px;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      background: #fff;
+      margin-top: 20px;
+    }
+
+    .qr-preview-box img {
+      width: 170px;
+      height: 170px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .signatures {
+      max-width: 900px;
+      margin: 0 auto 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 10px;
+    }
+
+    .sticker-item {
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      page-break-inside: avoid;
+      background: #fff;
+    }
+
+    .sticker-item .st-school {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sticker-item .st-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 4px 0;
+      min-height: 36px;
+    }
+
+    .sticker-item img {
+      width: 115px;
+      height: 115px;
+      margin: 4px auto;
+      display: block;
+    }
+
+    .sticker-item .st-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="no-print">
+    <div class="header-container">
+      <div class="school-info">
+        <p>محافظة الشرقية — إدارة بلبيس التعليمية</p>
+        <h1>مدرسة بلبيس الثانوية الصناعية بنات</h1>
+        <p>وحدة ضمان الجودة | برنامج الملابس الجاهزة (ورش العملي)</p>
+      </div>
+      <div class="badge-etqan">
+        <strong>منظومة التتبع الرقمي QR</strong>
+        <span>بطاقات تعريف المعدات والسلامة والصيانة</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Main Directory View -->
+    <div id="directory-view" class="no-print">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num">60</div>
+          <div class="label">إجمالي المعدات والماكينات</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">35</div>
+          <div class="label">ماكينات الحياكة بأنواعها</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">14</div>
+          <div class="label">ماكينات الأوفرلوك</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">11</div>
+          <div class="label">ماكينات تخصصية وقص وكي</div>
+        </div>
+      </div>
+
+      <div class="controls-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث برقم الماكينة (مثل 140202358) أو الاسم أو الماركة..." onkeyup="filterMachines()" />
+        <div class="filter-group">
+          <button class="btn active" onclick="setCategory('الكل', this)">الكل (60)</button>
+          <button class="btn" onclick="setCategory('حياكة', this)">حياكة (35)</button>
+          <button class="btn" onclick="setCategory('أوفرلوك', this)">أوفرلوك (14)</button>
+          <button class="btn" onclick="setCategory('تخصصية', this)">عراوي/أزرار/أورليه (6)</button>
+          <button class="btn" onclick="setCategory('قص', this)">قص (2)</button>
+          <button class="btn" onclick="setCategory('كي وفحص', this)">كي وفحص (3)</button>
+          <button class="btn btn-gold" onclick="printAllStickers()">🖨️ طباعة جميع ملصقات QR (60)</button>
+        </div>
+      </div>
+
+      <div id="machinesGrid" class="machines-grid"></div>
+    </div>
+
+    <!-- Single Machine Detail View -->
+    <div id="detail-view">
+      <div class="detail-banner no-print">
+        <div>
+          <span id="d-seq" class="seq-badge">م: 1</span>
+          <h2 id="d-name" style="margin-top:6px;">اسم الماكينة</h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="showDirectory()">⬅️ العودة لكشف الماكينات</button>
+          <button class="btn btn-gold" onclick="printSingleSticker()">🖨️ طباعة ملصق الباركود</button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-top-grid">
+          <div class="detail-photo-box" id="d-photo-wrapper">
+            <img id="d-img" src="" alt="صورة الماكينة" onerror="this.parentElement.style.display='none'" />
+            <div class="detail-photo-caption" id="d-brand-caption">صورة الماكينة داخل ورشة المدرسة</div>
+          </div>
+
+          <table class="info-table">
+            <tr>
+              <th>الرقم التعريفي (كود الماكينة بالعهدة)</th>
+              <td><strong id="d-code" style="color:var(--primary); font-size:1.05rem;">-</strong></td>
+            </tr>
+            <tr>
+              <th>الماركة / الطراز بالورشة</th>
+              <td id="d-brand">-</td>
+            </tr>
+            <tr>
+              <th>رقم الإذن المخزني</th>
+              <td id="d-perm">-</td>
+            </tr>
+            <tr>
+              <th>تاريخ الإضافة بالمخزن</th>
+              <td id="d-date">-</td>
+            </tr>
+            <tr>
+              <th>القسم / البرنامج</th>
+              <td>برنامج الملابس الجاهزة — ورش العملي</td>
+            </tr>
+            <tr>
+              <th>حالة الماكينة</th>
+              <td><span style="color:var(--success); font-weight:700;">● صالحة وتعمل بكفاءة</span></td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="section-box">
+          <h3>⚙️ الوظيفة الفنية وتعليمات التشغيل القياسية</h3>
+          <ul id="d-usage"></ul>
+        </div>
+
+        <div class="section-box safety">
+          <h3>⚠️ إرشادات السلامة والصحة المهنية (معايير الجودة)</h3>
+          <ul id="d-safety"></ul>
+        </div>
+
+        <div class="section-box maint">
+          <h3>🛠️ برنامج الصيانة الدورية والوقائية</h3>
+          <ul id="d-maint"></ul>
+        </div>
+
+        <div class="qr-preview-box" id="single-sticker-box">
+          <div style="font-weight:700; color:var(--primary);">مدرسة بلبيس الثانوية الصناعية بنات — وحدة ضمان الجودة</div>
+          <div id="st-single-title" style="font-weight:700; margin-top:4px;"></div>
+          <img id="d-qr-img" src="" alt="QR Code" />
+          <div id="st-single-code" style="font-weight:700; font-size:0.9rem;"></div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">امسح الكود للاطلاع على بطاقة الماكينة وإجراءات السلامة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden Print Area -->
+    <div id="print-area"></div>
+
+  </main>
+
+  <footer class="no-print">
+    <div class="signatures">
+      <span>مشرفة القسم: أ/ انتصار محمود محمود</span>
+      <span>رئيس القسم: أ/ علي متولي</span>
+      <span>وكيل المدرسة: أ/ نادية عواد</span>
+    </div>
+    <p>تم التصميم لدعم ملف الجودة والاعتماد (هيئة إتقان) — مدرسة بلبيس الثانوية الصناعية بنات</p>
+  </footer>
+
+  <script>
+    const machines = [
+  {
+    "id": 1,
+    "code": "140202358",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "1",
+    "date": "2012/10/21",
+    "cat": "حياكة",
+    "img": "juki_1needle.jpg",
+    "brand": "JUKI / TK-89"
+  },
+  {
+    "id": 2,
+    "code": "140202513",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "19",
+    "date": "1995/1/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 3,
+    "code": "140202583",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 4,
+    "code": "140202584",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 5,
+    "code": "140202585",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 6,
+    "code": "140202586",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 7,
+    "code": "140202587",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 8,
+    "code": "140202588",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 9,
+    "code": "140202589",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 10,
+    "code": "140202590",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 11,
+    "code": "140202591",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 12,
+    "code": "140202592",
+    "name": "ماكينة خياطة إبرة واحدة سان ستار",
+    "perm": "5",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "sunstar_1needle.jpg",
+    "brand": "SunStar KM-250A / SF-7500"
+  },
+  {
+    "id": 13,
+    "code": "140202599",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 14,
+    "code": "1402025600",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 15,
+    "code": "1402025601",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 16,
+    "code": "1402025602",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 17,
+    "code": "1402025603",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 18,
+    "code": "140202650",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 19,
+    "code": "140202651",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "32",
+    "date": "1991/12/23",
+    "cat": "حياكة",
+    "img": "singer_classic.jpg",
+    "brand": "سنجر صناعي كلاسيك"
+  },
+  {
+    "id": 20,
+    "code": "140202652",
+    "name": "ماكينة خياطة سريعة إبرة واحدة",
+    "perm": "18",
+    "date": "1999/4/10",
+    "cat": "حياكة",
+    "img": "juki_1needle.jpg",
+    "brand": "JUKI / TK-89"
+  },
+  {
+    "id": 21,
+    "code": "140202653",
+    "name": "ماكينة خياطة سريعة إبرة واحدة",
+    "perm": "18",
+    "date": "1999/4/10",
+    "cat": "حياكة",
+    "img": "juki_1needle.jpg",
+    "brand": "JUKI / TK-89"
+  },
+  {
+    "id": 22,
+    "code": "140202654",
+    "name": "ماكينة خياطة سريعة إبرة واحدة غرزة مقفولة",
+    "perm": "2",
+    "date": "2011/1/11",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 23,
+    "code": "140202655",
+    "name": "ماكينة خياطة سريعة إبرة واحدة غرزة مقفولة",
+    "perm": "2",
+    "date": "2011/1/11",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 24,
+    "code": "140202656",
+    "name": "ماكينة خياطة سريعة إبرة واحدة غرزة مقفولة",
+    "perm": "2",
+    "date": "2011/1/11",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 25,
+    "code": "140202657",
+    "name": "ماكينة خياطة سريعة إبرة واحدة غرزة مقفولة",
+    "perm": "2",
+    "date": "2011/1/11",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 26,
+    "code": "140202658",
+    "name": "ماكينة خياطة إبرة واحدة غرزة مقفولة",
+    "perm": "2",
+    "date": "2011/1/11",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 27,
+    "code": "140202644",
+    "name": "ماكينة خياطة إبرة واحدة غرزة مقفولة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 28,
+    "code": "14022702",
+    "name": "ماكينة خياطة سريعة أوتوماتيك",
+    "perm": "1",
+    "date": "2024/7/29",
+    "cat": "حياكة",
+    "img": "juuk_auto.jpg",
+    "brand": "JUUK Direct-Drive"
+  },
+  {
+    "id": 29,
+    "code": "14022743",
+    "name": "ماكينة خياطة سريعة أوتوماتيك",
+    "perm": "1",
+    "date": "2024/7/29",
+    "cat": "حياكة",
+    "img": "juuk_auto.jpg",
+    "brand": "JUUK Direct-Drive"
+  },
+  {
+    "id": 30,
+    "code": "14022368",
+    "name": "ماكينة خياطة سريعة",
+    "perm": "1",
+    "date": "2012/7/21",
+    "cat": "حياكة",
+    "img": "siruba_1needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 31,
+    "code": "140202639",
+    "name": "ماكينة خياطة سريعة إبرتين غرزة مقفولة",
+    "perm": "1",
+    "date": "2012/10/21",
+    "cat": "حياكة",
+    "img": "siruba_2needle.jpg",
+    "brand": "SIRUBA T828-45-064M"
+  },
+  {
+    "id": 32,
+    "code": "140202641",
+    "name": "ماكينة خياطة سريعة إبرتين غرزة مقفولة",
+    "perm": "1",
+    "date": "2012/10/21",
+    "cat": "حياكة",
+    "img": "siruba_2needle.jpg",
+    "brand": "SIRUBA T828-45-064M"
+  },
+  {
+    "id": 33,
+    "code": "140202642",
+    "name": "ماكينة خياطة سريعة إبرتين غرزة مقفولة",
+    "perm": "1",
+    "date": "2012/10/21",
+    "cat": "حياكة",
+    "img": "siruba_2needle.jpg",
+    "brand": "SIRUBA T828-45-064M"
+  },
+  {
+    "id": 34,
+    "code": "140202643",
+    "name": "ماكينة خياطة سريعة إبرتين",
+    "perm": "1",
+    "date": "2012/10/21",
+    "cat": "حياكة",
+    "img": "siruba_2needle.jpg",
+    "brand": "SIRUBA T828-45-064M"
+  },
+  {
+    "id": 35,
+    "code": "140202649",
+    "name": "ماكينة خياطة إبرتين غرزة سلسلة",
+    "perm": "9",
+    "date": "2012/9/2",
+    "cat": "حياكة",
+    "img": "siruba_2needle.jpg",
+    "brand": "SIRUBA"
+  },
+  {
+    "id": 36,
+    "code": "1403002310",
+    "name": "ماكينة أوفر لوك 3 فتلة",
+    "perm": "6",
+    "date": "2019/9/29",
+    "cat": "أوفرلوك",
+    "img": "overlock_3thread.jpg",
+    "brand": "GRACEFUL 3-Thread"
+  },
+  {
+    "id": 37,
+    "code": "1403002431",
+    "name": "ماكينة أوفر لوك 4 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 38,
+    "code": "1403002432",
+    "name": "ماكينة أوفر لوك 4 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 39,
+    "code": "1403002433",
+    "name": "ماكينة أوفر لوك 4 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 40,
+    "code": "1403002434",
+    "name": "ماكينة أوفر لوك 4 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 41,
+    "code": "1403002435",
+    "name": "ماكينة أوفر لوك 4 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 42,
+    "code": "1403002421",
+    "name": "ماكينة أوفر لوك 5 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_5thread.jpg",
+    "brand": "SIRUBA 757F"
+  },
+  {
+    "id": 43,
+    "code": "1403002422",
+    "name": "ماكينة أوفر لوك 5 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_5thread.jpg",
+    "brand": "SIRUBA 757F"
+  },
+  {
+    "id": 44,
+    "code": "1403002423",
+    "name": "ماكينة أوفر لوك 5 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_5thread.jpg",
+    "brand": "SIRUBA 757F"
+  },
+  {
+    "id": 45,
+    "code": "1403002424",
+    "name": "ماكينة أوفر لوك 5 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_5thread.jpg",
+    "brand": "SIRUBA 757F"
+  },
+  {
+    "id": 46,
+    "code": "1403002425",
+    "name": "ماكينة أوفر لوك 5 فتلة",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_5thread.jpg",
+    "brand": "SIRUBA 757F"
+  },
+  {
+    "id": 47,
+    "code": "1403002438",
+    "name": "ماكينة أوفر لوك 5 فتلة",
+    "perm": "1",
+    "date": "2012/10/21",
+    "cat": "أوفرلوك",
+    "img": "overlock_5thread.jpg",
+    "brand": "SIRUBA 757F"
+  },
+  {
+    "id": 48,
+    "code": "1403002405",
+    "name": "ماكينة أوفر لوك 1/2 أوتوماتيك 4 فتلة",
+    "perm": "6",
+    "date": "2007/12/19",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 49,
+    "code": "14022484",
+    "name": "ماكينة أوفر لوك 1/2 أوتوماتيك 4 فتلة",
+    "perm": "1",
+    "date": "2024/7/29",
+    "cat": "أوفرلوك",
+    "img": "overlock_4thread.jpg",
+    "brand": "SunStar SC-9000"
+  },
+  {
+    "id": 50,
+    "code": "14005002302",
+    "name": "ماكينة عراوي برازر",
+    "perm": "9",
+    "date": "1992/10/21",
+    "cat": "تخصصية",
+    "img": "buttonhole_brother.jpg",
+    "brand": "Brother"
+  },
+  {
+    "id": 51,
+    "code": "14005002321",
+    "name": "ماكينة عراوي سان ستار",
+    "perm": "6",
+    "date": "2007/12/21",
+    "cat": "تخصصية",
+    "img": "buttonhole_sunstar.jpg",
+    "brand": "SunStar Electronic"
+  },
+  {
+    "id": 52,
+    "code": "14007002321",
+    "name": "ماكينة قص شريط كهربائي",
+    "perm": "7",
+    "date": "2007/12/21",
+    "cat": "قص",
+    "img": "strip_cutter.jpg",
+    "brand": "ماكينة قص الشريط (إيطالي)"
+  },
+  {
+    "id": 53,
+    "code": "140723223",
+    "name": "مقص قماش كهربائي",
+    "perm": "7",
+    "date": "2007/12/21",
+    "cat": "قص",
+    "img": "electric_cutter.jpg",
+    "brand": "مقص قماش رأسي كهربائي"
+  },
+  {
+    "id": 54,
+    "code": "1409002307",
+    "name": "ماكينة تركيب أزرار سان ستار",
+    "perm": "7",
+    "date": "2007/12/21",
+    "cat": "تخصصية",
+    "img": "button_attach_sunstar.jpg",
+    "brand": "SunStar"
+  },
+  {
+    "id": 55,
+    "code": "140202308",
+    "name": "ماكينة فارماتورا إبرة واحدة",
+    "perm": "9",
+    "date": "2012/9/4",
+    "cat": "تخصصية",
+    "img": "bartack_siruba.jpg",
+    "brand": "SIRUBA PK533"
+  },
+  {
+    "id": 56,
+    "code": "1513002314",
+    "name": "ماكينة أورليه سان ستار",
+    "perm": "5",
+    "date": "2007/12/31",
+    "cat": "تخصصية",
+    "img": "coverstitch_sunstar.jpg",
+    "brand": "SunStar / SEWPOWER"
+  },
+  {
+    "id": 57,
+    "code": "1513002315",
+    "name": "ماكينة أورليه سان ستار",
+    "perm": "5",
+    "date": "2007/12/31",
+    "cat": "تخصصية",
+    "img": "coverstitch_sunstar.jpg",
+    "brand": "SunStar / SEWPOWER"
+  },
+  {
+    "id": 58,
+    "code": "1734002302",
+    "name": "ماكينة كي الأقمشة",
+    "perm": "6",
+    "date": "1999/2/2",
+    "cat": "كي وفحص",
+    "img": "steam_iron.jpg",
+    "brand": "مكواة بخار صناعية بغلاية"
+  },
+  {
+    "id": 59,
+    "code": "1734002306",
+    "name": "ماكينة كي الأقمشة",
+    "perm": "14",
+    "date": "2008/6/26",
+    "cat": "كي وفحص",
+    "img": "steam_iron.jpg",
+    "brand": "مكواة بخار صناعية بغلاية"
+  },
+  {
+    "id": 60,
+    "code": "FAB-INS-060",
+    "name": "جهاز فحص الأقمشة",
+    "perm": "—",
+    "date": "—",
+    "cat": "كي وفحص",
+    "img": "fabric_inspector.jpg",
+    "brand": "ماكينة فحص ولف الأقمشة"
+  }
+];
+
+    const technicalSpecs = {
+      "حياكة": {
+        usage: [
+          "تنفيذ خطوط الخياطة المستقيمة وتجميع أجزاء الملابس الجاهزة بدقة عالية.",
+          "التأكد من تطابق رقم الإبرة ونوع الخيط مع سمك ونوع القماش المستخدم.",
+          "ضبط طول الغرزة وشد الخيط العلوي والمكوك قبل بدء التشغيل الفعلي."
+        ],
+        safety: [
+          "التأكد من وجود واقي الإبرة (Finger Guard) وواقي السير قبل توصيل الكهرباء.",
+          "فصل التيار الكهربائي تماماً عند لضم الإبرة أو تغييرها أو تنظيف بيت المكوك.",
+          "عدم تقريب الأصابع من منطقة حركة الإبرة والدواس أثناء التشغيل، وربط غطاء الرأس بإحكام."
+        ],
+        maint: [
+          "صيانة يومية: تنظيف الوبر والأتربة من حول الأسنان وبيت المكوك بالفرشاة المخصصة بعد انتهاء الحصة.",
+          "صيانة أسبوعية: مراجعة مستوى الزيت في حوض التزييت والتأكد من نظافته.",
+          "صيانة دورية: فحص التوصيلات الكهربائية وسير الحركة بمعرفة فني الصيانة بالمدرسة."
+        ]
+      },
+      "أوفرلوك": {
+        usage: [
+          "تنظيف وتسرية حواف الأقمشة لمنع تنسيل الخيوط وتجميع القطع المرنة (3 / 4 / 5 فتلة).",
+          "التأكد من مسار لضم الكروشيهات والإبر وفق خريطة الألوان الموضحة على جسم الماكينة.",
+          "تجربة الغرزة على قطعة قماش خارجية للتأكد من انتظام عرض السرفلة."
+        ],
+        safety: [
+          "الحذر الشديد من السكين العلوي والسفلي القاطع للقماش وعدم تشغيل الماكينة والغطاء الأمامي مفتوح.",
+          "فصل الكهرباء فوراً عند حدوث انحشار للقماش أو انكسار الإبرة.",
+          "الالتزام بارتداء البالطو المدرسي وربط الأكمام بعيداً عن أجزاء الماكينة المتحركة."
+        ],
+        maint: [
+          "صيانة يومية: إزالة بقايا قصاصات القماش والوبر المتراكم حول السكين والكروشيهات بالفرشاة.",
+          "صيانة أسبوعية: فحص حدة السكاكين ومستوى زيت التزييت الأوتوماتيكي.",
+          "صيانة دورية: معايرة توقيت الكروشيهات وفحص العزل الكهربائي."
+        ]
+      },
+      "تخصصية": {
+        usage: [
+          "تنفيذ العمليات التكميلية المتخصصة (فتح العراوي، تركيب الأزرار، الفارماتورا، أو ثني الأطراف بالأورليه).",
+          "ضبط مقاس العروة أو مسافة ثقوب الزرار بدقة قبل التشغيل على المنتج النهائي.",
+          "استخدام الدواسات المخصصة لكل عملية حسب نوع الماكينة."
+        ],
+        safety: [
+          "عدم وضع اليد أسفل الدواس أو سكين فتح العراوي أثناء دورة التشغيل الأوتوماتيكية.",
+          "استخدام زر الإيقاف الطارئ (Emergency Stop) فوراً في حالة حدوث أي خلل.",
+          "فصل مصدر التيار الكهربائي عند انتهاء التدريب العملي."
+        ],
+        maint: [
+          "صيانة يومية: تنظيف الأجزاء الدقيقة والدواسات من بقايا الخيوط.",
+          "صيانة أسبوعية: تزييت النقاط المحددة في كتالوج الماكينة وفحص السكاكين.",
+          "صيانة دورية: مراجعة التوصيلات واللوحة الإلكترونية إن وجدت."
+        ]
+      },
+      "قص": {
+        usage: [
+          "قص الشرائط (البييه) وطبقات القماش بدقة وفق المقاسات المطلوبة للتشغيل.",
+          "التأكد من سلامة الدرافيل وعمود سحب القماش وشحذ السكين قبل بدء التشغيل."
+        ],
+        safety: [
+          "عدم لمس سكين القص الدائري أو الرأسي أثناء الدوران، والتأكد من تثبيت عمود القماش بإحكام.",
+          "ارتداء القفاز الواقي عند استخدام المقص اليدوي الكهربائي وإبعاد سلك الكهرباء عن مسار السلاح.",
+          "فصل التيار الكهربائي تماماً عند تغيير أو ضبط السكين، والتشغيل تحت إشراف المعلم."
+        ],
+        maint: [
+          "صيانة يومية: تنظيف الدرافيل ومجرى السكين من الوبر وبقايا القماش.",
+          "صيانة دورية: فحص حجر السن (الشحذ) والموتور وكابل التغذية الكهربائية."
+        ]
+      },
+      "كي وفحص": {
+        usage: [
+          "الكي البخاري للمنتجات وفحص رولات الأقمشة على اللوحة المضيئة لاكتشاف أي عيوب نسيجية.",
+          "ضبط منظم الحرارة وضغط البخار بالمكواة بما يتناسب مع نوع خامة القماش."
+        ],
+        safety: [
+          "عدم لمس قاعدة المكواة الساخنة أو توجيه البخار نحو الجسم، ومراقبة مؤشر ضغط الغلاية.",
+          "التأكد من سلامة خراطيم البخار والمنظمات الكهربائية وعدم وجود تسريب مياه.",
+          "فصل التيار الكهربائي وتنظيف المكواة بعد الانتهاء من العمل اليومي."
+        ],
+        maint: [
+          "صيانة يومية: تنظيف قاعدة المكواة ومراجعة مستوى المياه في الغلاية.",
+          "صيانة دورية: فحص صمامات الأمان والترموستات وإضاءة لوحة فحص الأقمشة."
+        ]
+      }
+    };
+
+    let currentCategory = 'الكل';
+    let selectedMachine = null;
+
+    function getMachineUrl(code) {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      return `${baseUrl}?machine=${encodeURIComponent(code)}`;
+    }
+
+    function getQrImageUrl(text) {
+      return `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(text)}`;
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById('machinesGrid');
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:30px; color:#6b7280;">لا توجد ماكينات مطابقة لبحثك.</p>';
+        return;
+      }
+      list.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'machine-card';
+        card.innerHTML = `
+          <div class="card-thumb">
+            <img src="images/${m.img}" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="fallback-icon">
+              🪡
+              <span>${m.brand}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-top">
+                <span class="seq-badge">م: ${m.id}</span>
+                <span class="cat-tag">${m.cat}</span>
+              </div>
+              <div class="machine-title">${m.name}</div>
+              <div class="machine-meta">
+                <div><strong>رقم الماكينة:</strong> ${m.code}</div>
+                <div><strong>الطراز:</strong> ${m.brand}</div>
+                <div><strong>الإذن:</strong> ${m.perm} | <strong>التاريخ:</strong> ${m.date}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn active" onclick="openMachine('${m.code}')">بطاقة الماكينة و QR</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-group .btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      filterMachines();
+    }
+
+    function filterMachines() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = machines.filter(m => {
+        const matchCat = currentCategory === 'الكل' || m.cat === currentCategory;
+        const matchQuery =
+          m.name.toLowerCase().includes(q) ||
+          m.code.toLowerCase().includes(q) ||
+          m.brand.toLowerCase().includes(q) ||
+          String(m.id) === q;
+        return matchCat && matchQuery;
+      });
+      renderGrid(filtered);
+    }
+
+    function openMachine(code) {
+      const m = machines.find(item => item.code === code);
+      if (!m) return;
+      selectedMachine = m;
+
+      document.getElementById('directory-view').style.display = 'none';
+      document.getElementById('detail-view').style.display = 'block';
+
+      document.getElementById('d-seq').textContent = `مسلسل الكشف: ${m.id}`;
+      document.getElementById('d-name').textContent = m.name;
+      document.getElementById('d-code').textContent = m.code;
+      document.getElementById('d-brand').textContent = m.brand;
+      document.getElementById('d-perm').textContent = m.perm;
+      document.getElementById('d-date').textContent = m.date;
+
+      const photoWrapper = document.getElementById('d-photo-wrapper');
+      const imgEl = document.getElementById('d-img');
+      photoWrapper.style.display = 'block';
+      imgEl.src = `images/${m.img}`;
+      document.getElementById('d-brand-caption').textContent = `${m.name} (${m.brand})`;
+
+      const specs = technicalSpecs[m.cat] || technicalSpecs["حياكة"];
+      document.getElementById('d-usage').innerHTML = specs.usage.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('d-safety').innerHTML = specs.safety.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('d-maint').innerHTML = specs.maint.map(i => `<li>${i}</li>`).join('');
+
+      const targetUrl = getMachineUrl(m.code);
+      document.getElementById('d-qr-img').src = getQrImageUrl(targetUrl);
+      document.getElementById('st-single-title').textContent = `${m.name} (م: ${m.id})`;
+      document.getElementById('st-single-code').textContent = `كود الماكينة: ${m.code}`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showDirectory() {
+      document.getElementById('detail-view').style.display = 'none';
+      document.getElementById('directory-view').style.display = 'block';
+      const cleanUrl = window.location.href.split('?')[0];
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+
+    function printSingleSticker() {
+      if (!selectedMachine) return;
+      const m = selectedMachine;
+      const qrUrl = getQrImageUrl(getMachineUrl(m.code));
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = `
+        <div style="width:260px; margin:20px auto; border:2px solid #7a1c24; border-radius:12px; padding:14px; text-align:center; background:#fff;">
+          <div style="font-size:0.8rem; font-weight:700; color:#7a1c24;">مدرسة بلبيس الثانوية الصناعية بنات</div>
+          <div style="font-size:0.75rem; color:#555;">وحدة ضمان الجودة - برنامج الملابس الجاهزة</div>
+          <hr style="margin:6px 0; border-color:#eee;" />
+          <div style="font-size:0.95rem; font-weight:700; margin:6px 0;">${m.name}</div>
+          <img src="${qrUrl}" style="width:150px; height:150px; margin:6px auto; display:block;" />
+          <div style="font-size:0.85rem; font-weight:700; background:#fdf2f3; padding:4px 8px; border-radius:6px; display:inline-block;">
+            م: ${m.id} | كود: ${m.code}
+          </div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 400);
+    }
+
+    function printAllStickers() {
+      const printArea = document.getElementById('print-area');
+      let stickersHtml = '<div class="sticker-grid">';
+      machines.forEach(m => {
+        const qrUrl = getQrImageUrl(getMachineUrl(m.code));
+        stickersHtml += `
+          <div class="sticker-item">
+            <div class="st-school">مدرسة بلبيس الصناعية بنات | الجودة</div>
+            <div class="st-name">${m.name}</div>
+            <img src="${qrUrl}" alt="QR ${m.code}" />
+            <div class="st-code">م: ${m.id} | ${m.code}</div>
+          </div>
+        `;
+      });
+      stickersHtml += '</div>';
+      printArea.innerHTML = stickersHtml;
+      setTimeout(() => window.print(), 900);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrid(machines);
+      const params = new URLSearchParams(window.location.search);
+      const machineParam = params.get('machine');
+      if (machineParam) {
+        openMachine(machineParam);
+      }
+    });
+  </script>
+</body>
+</html>
