@@ -120,7 +120,7 @@ function render(cat,btn){
   const list=cat==='all'?raw:raw.filter(x=>x[3]===cat);
   document.getElementById('app').innerHTML=list.map(m=>`
     <div class="card">
-      <img src="images/${m[6]}" alt="${m[2]}">
+      <img src="${m[6]}" alt="${m[2]}">
       <p><span class="badge">م: ${m[0]} | كود: ${m[1]}</span></p>
       <h4>${m[2]}</h4>
       <button onclick="openCard(${m[0]})">عرض البطاقة والـ QR</button>
@@ -133,7 +133,7 @@ function openCard(id){
     <button onclick="document.getElementById('modal').style.display='none'">✖ إغلاق</button>
     <button onclick="window.print()">🖨 طباعة البطاقة</button>
     <h3>م (${m[0]}): ${m[2]}</h3>
-    <img src="images/${m[6]}" style="width:100%;max-height:240px;object-fit:contain">
+    <img src="${m[6]}" style="width:100%;max-height:240px;object-fit:contain">
     <p><b>رقم العهدة:</b> ${m[1]} | <b>إذن رقم:</b> ${m[4]} | <b>التاريخ:</b> ${m[5]}</p>
     <p><b>السلامة:</b> فصل التيار عند اللضم والصيانة والتأكد من واقي الإبرة.</p>
     <p><b>الصيانة:</b> تنظيف الوبر يومياً ومراجعة مستوى الزيت أسبوعياً.</p>
