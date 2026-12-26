@@ -19,7 +19,6 @@
         * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background-color: var(--bg); margin: 0; padding: 15px; color: var(--text-dark); }
 
-        /* الهيدر الرسمي بهوية المدرسة وإتقان */
         header {
             background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
             color: white;
@@ -58,7 +57,6 @@
             font-weight: 800;
         }
 
-        /* شريط البحث والإحصائيات */
         .toolbar {
             max-width: 1200px;
             margin: 0 auto 20px;
@@ -89,7 +87,6 @@
             font-size: 0.9rem;
         }
 
-        /* شبكة البطاقات */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -150,7 +147,6 @@
         }
         .btn:hover { opacity: 0.92; }
 
-        /* نافذة بطاقة الجودة والـ QR */
         .modal {
             display: none;
             position: fixed;
@@ -268,3 +264,7 @@
 <div id="machineModal" class="modal">
     <div class="modal-content">
         <div class="modal-actions">
+            <button class="btn btn-print" onclick="window.print()">🖨️ طباعة بطاقة الجودة (QR)</button>
+            <button class="btn btn-close" onclick="closeModal()">✖ إغلاق</button>
+        </div>
+
