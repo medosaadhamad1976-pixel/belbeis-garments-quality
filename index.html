@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وحدة ضمان الجودة | معدات الملابس الجاهزة - بلبيس بنات</title>
-<script src="https://cloudflare.com"></script>
 <style>
 body{font-family:Tahoma,sans-serif;background:#f4f6f9;margin:0;color:#222}
 header{background:#1b4f72;color:#fff;padding:18px;text-align:center}
@@ -53,6 +52,7 @@ footer{background:#1b4f72;color:#fff;text-align:center;padding:15px;margin-top:2
   معايير الجودة والاعتماد (هيئة إتقان) — إدارة بلبيس التعليمية
 </footer>
 <script>
+const qrApi="https:"+"//api.qrserver."+"com/v1/create-qr-code/?size=140x140&data=";
 const raw=[
 [1,"140202358","ماكينة خياطة سريعة","حياكة","1","2012/10/21","juki_1needle.jpg"],
 [2,"140202513","ماكينة خياطة سريعة","حياكة","19","1995/1/23","juki_1needle.jpg"],
@@ -128,7 +128,7 @@ function render(cat,btn){
 }
 function openCard(id){
   const m=raw.find(x=>x[0]===id); if(!m)return;
-  const url=location.origin+location.pathname+"?id="+m[0];
+  const url=encodeURIComponent(location.origin+location.pathname+"?id="+m[0]);
   document.getElementById('mbody').innerHTML=`
     <button onclick="document.getElementById('modal').style.display='none'">✖ إغلاق</button>
     <button onclick="window.print()">🖨 طباعة البطاقة</button>
@@ -137,9 +137,21 @@ function openCard(id){
     <p><b>رقم العهدة:</b> ${m[1]} | <b>إذن رقم:</b> ${m[4]} | <b>التاريخ:</b> ${m[5]}</p>
     <p><b>السلامة:</b> فصل التيار عند اللضم والصيانة والتأكد من واقي الإبرة.</p>
     <p><b>الصيانة:</b> تنظيف الوبر يومياً ومراجعة مستوى الزيت أسبوعياً.</p>
-    <div id="qrs" style="display:flex;justify-content:center;margin:10px"></div>
-    <small>${url}</small>`;
+    <div style="text-align:center;margin:10px"><img src="${qrApi+url}" width="140" height="140"></div>
+    <small>${decodeURIComponent(url)}</small>`;
   document.getElementById('modal').style.display='block';
-  new QRCode(document.getElementById('qrs'),{text:url,width:130,height:130});
 }
 function printAll(){
+  const area=document.getElementById('printArea');
+  area.innerHTML=raw.map(m=>{
+    const u=encodeURIComponent(location.origin+location.pathname+"?id="+m[0]);
+    return `<div class="qr-item"><b>م:${m[0]} - ${m[2]}</b><div style="margin:5px"><img src="${qrApi+u}" width="95" height="95"></div><small>${m[1]}</small></div>`;
+  }).join('');
+  setTimeout(()=>window.print(),1500);
+}
+render('all');
+const qid=new URLSearchParams(location.search).get('id');
+if(qid)openCard(Number(qid));
+</script>
+</body>
+</html>
