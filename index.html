@@ -168,7 +168,8 @@ function openModal(id) {
   document.getElementById('mSaf').innerText = m.saf;
   document.getElementById('mMnt').innerText = m.mnt;
   const shareUrl = window.location.origin + window.location.pathname + '?id=' + m.id;
-  document.getElementById('qrImg').src = ['https:/', 'https://qrserver.com'].join('/') + encodeURIComponent(shareUrl);
+  document.getElementById('qrImg').src = 'https://' + 'api.qrserver' + '.com/v1/create-qr-code/?size=150x150&color=7a1216&data=' + encodeURIComponent(shareUrl);
+
   document.getElementById('machineModal').style.display = 'block';
 }
 
