@@ -98,3 +98,90 @@ const machines = [
 { id: 2, name: "ماكينة خياطة سريعة إبرة واحدة سيروبا (SIRUBA)", count: "العدد: ضمن الخياطة السريعة", img: "images/siruba_1needle.jpg", comp: "حياكة خطوط الإنتاج السريعة وتنفيذ الدرزات المقفولة لمختلف الأقمشة.", sop: "فحص نافذة بيان الزيت فور التشغيل، ضبط شد الخيط، والالتزام بالسرعة المناسبة.", saf: "تثبيت واقي السير والإبرة، عدم وضع اليد في مسار الدواس، وفصل الكهرباء بعد التدريب.", mnt: "إزالة بقايا الخيوط من حول الكروشيه يومياً، وتغيير الزيت الدوري." },
 { id: 3, name: "ماكينة خياطة سريعة إبرة واحدة جوكي (JUKI)", count: "العدد: ضمن الخياطة السريعة", img: "images/juki_1needle.jpg", comp: "تنفيذ عمليات التجميع والتركيب الدقيقة للقطع الملبسية وفق مواصفات الجودة.", sop: "مراجعة رقم الإبرة المناسب للخامة، لضم الخيط وفق الدليل، وضبط ضغط الدواس.", saf: "الالتزام بمهمات الوقاية الشخصية، عدم التشغيل بدون غطاء السير، وفصل التيار للصيانة.", mnt: "تنظيف مجرى الخيط وبيت المكوك يومياً، والتأكد من انسيابية عمود الإبرة." },
 { id: 4, name: "ماكينة خياطة سريعة أوتوماتيك (JUKI Auto)", count: "العدد: 2 ماكينة", img: "images/juuk_auto.jpg", comp: "التشغيل الإلكتروني المتقدم (قص الخيط التلقائي، الفرماتورة الإلكترونية، ورفع الدواس).", sop: "ضبط لوحة التحكم الرقمية، والتأكد من عمل مستشعر قص الخيط.", saf: "الحذر من سكين قص الخيط أسفل البلاك، وفصل التيار قبل تنظيف المنطقة السفلية.", mnt: "تنظيف شفرة القص الأوتوماتيكي وبيت المكوك يومياً، وفحص لوحة التحكم." },
+{ id: 5, name: "ماكينة خياطة سريعة كلاسيك (Singer)", count: "العدد: 7 ماكينات", img: "images/singer_classic.jpg", comp: "التدريب الأساسي على التحكم في الدواسة وسرعة الحياكة وتنفيذ العينات الأولية.", sop: "فحص سير النقل والموتور قبل التشغيل، لضم الماكينة والتأكد من انتظام الغرزة.", saf: "التأكد من سلامة الكابلات الأرضية ودواسة القدم، وإبعاد الملابس الفضفاضة عن السير.", mnt: "تزييت نقاط التزييت اليدوية بانتظام، وتنظيف جسم الماكينة وبيت المكوك يومياً." },
+{ id: 6, name: "ماكينة خياطة سريعة إبرتين سيروبا (SIRUBA)", count: "العدد: 5 ماكينات", img: "images/siruba_2needle.jpg", comp: "تنفيذ خطوط الخياطة المتوازية المزدوجة (الشيمات، الكمر، الجينز، وخطوط الزينة).", sop: "لضم الإبرتين بدقة دون تداخل، وضبط توازن الشد بين الإبرة اليمنى واليسرى.", saf: "فصل التيار الكهربائي تماماً عند ضبط المسافة بين الإبرتين أو تغيير أي إبرة.", mnt: "تنظيف الكروشيه المزدوج يومياً، ومراقبة نافذة ضخ الزيت العلوية باستمرار." },
+{ id: 7, name: "ماكينة أوفر لوك 3 فتلة (GRACEFUL)", count: "العدد: 1 ماكينة", img: "images/overlock_3thread.jpg", comp: "تنظيف حواف الأقمشة الداخلية لمنع التنسيل وتحسين المظهر النهائي للمنتج.", sop: "مراجعة مسار خيط الإبرة والكروشيه العلوي والسفلي، وضبط عرض غرزة السرفلة.", saf: "إغلاق الغطاء الأمامي لبيت الكروشيه قبل التشغيل، والحذر من سكين القص الجانبية.", mnt: "إزالة الوبر المتراكم حول السكين والكروشيهات يومياً، ومراجعة مستوى الزيت." },
+{ id: 8, name: "ماكينة أوفر لوك 4 فتلة سان ستار (SunStar)", count: "العدد: 7 ماكينات", img: "images/overlock_4thread.jpg", comp: "تجميع وحياكة الأقمشة المطاطية والتريكو مع تنظيف الحواف في خطوة واحدة.", sop: "ضبط التغذية التفاضلية لمنع تموج القماش، وفحص حدة سكين القص.", saf: "التأكد من وجود الواقي الشفاف للعين والإبر، وفصل الكهرباء عند لضم الكروشيهات.", mnt: "تنظيف مجرى القص والوبر يومياً بالفرشاة، وفحص منسوب زيت التزييت." },
+{ id: 9, name: "ماكينة أوفر لوك 5 فتلة سيروبا (SIRUBA)", count: "العدد: 6 ماكينات", img: "images/overlock_5thread.jpg", comp: "تجميع الأقمشة المنسوجة الثقيلة والمتوسطة بغرزة الأمان المزدوجة (سرفلة + سلسلة).", sop: "التأكد من تتابع لضم الخيوط الخمسة، وضبط عرض الغرزة حسب المواصفة.", saf: "عدم لمس منطقة السكين أو الإبر أثناء دوران الموتور، وإحكام غطاء الرأس.", mnt: "تنظيف مسارات الخيوط الخمسة وبيت الكروشيه يومياً، ومراجعة زيت التبريد." },
+{ id: 10, name: "ماكينة عراوي سان ستار إلكترونية (SunStar)", count: "العدد: 1 ماكينة", img: "images/buttonhole_sunstar.jpg", comp: "برمجة وتنفيذ العراوي المستقيمة والدائرية بمقاسات دقيقة على القطع الملبسية.", sop: "اختيار برنامج العروة وطولها من الشاشة الرقمية، وتجربتها على عينة مزدوجة.", saf: "إبعاد الأصابع عن منطقة الدواس وسكينة شق العروة أثناء التشغيل، وفصل التيار عند اللضم.", mnt: "تنظيف مجرى سكين العروة وبيت المكوك يومياً، وفحص حدة السكين والزيت." },
+{ id: 11, name: "ماكينة عراوي برازر (Brother)", count: "العدد: 1 ماكينة", img: "images/buttonhole_brother.jpg", comp: "تنفيذ عراوي القمصان والبلوزات والأزياء المدرسية بجودة تشطيب عالية.", sop: "ضبط طول العروة وكثافة غرز التثبيت الجانبية، وتثبيت القماش تحت الدواس.", saf: "عدم إدخال اليد أسفل الدواس الضاغط بعد الضغط على دواسة البدء، وفصل الكهرباء للصيانة.", mnt: "تنظيف الأجزاء الداخلية وبيت المكوك من الوبر يومياً، وتزييت الأجزاء الميكانيكية." },
+{ id: 12, name: "ماكينة تركيب أزرار (Button Attach)", count: "العدد: 1 ماكينة", img: "images/button_attach_sunstar.jpg", comp: "تثبيت الأزرار ذات الثقبين والأربعة ثقوب آلياً بدقة وسرعة إنتاجية عالية.", sop: "ضبط فكوك تثبيت الزرار حسب قطره، والتأكد يدوياً من نزول الإبرة داخل الثقوب.", saf: "إحكام تثبيت الزرار داخل الفك لمنع كسر الإبرة وتطايرها، وارتداء نظارة الوقاية.", mnt: "تنظيف فكوك مسك الزرار وبيت الكروشيه يومياً، وفحص مسامير التثبيت." },
+{ id: 13, name: "ماكينة فارماتورا إبرة واحدة (Bar Tack)", count: "العدد: 1 ماكينة", img: "images/bartack_siruba.jpg", comp: "تقوية وتثبيت مناطق الإجهاد في الملابس (نهايات الجيوب، عراوي الحزام، والسحابات).", sop: "ضبط أبعاد الفرماتورة وعدد الغرز، ووضع علامة التثبيت بدقة أسفل الدواس.", saf: "عدم وضع الأصابع تحت الدواس الضاغط أثناء نزوله، وفصل التيار عند تغيير الإبرة.", mnt: "تنظيف بيت المكوك ومجرى الخيط يومياً، ومراجعة مستوى الزيت." },
+{ id: 14, name: "ماكينة أورليه سان ستار (Coverstitch SunStar)", count: "العدد: 2 ماكينة", img: "images/coverstitch_sunstar.jpg", comp: "ثني وتشطيب ذيل والأكمام وفتحات الرقبة لملابس التريكو والملابس الرياضية.", sop: "ضبط دليل الثني وعرض الغرزة بين الإبر، ومراجعة شد خيط الكروشيه السفلي.", saf: "إغلاق غطاء الكروشيه السفلي بإحكام قبل التشغيل، وفصل التيار عند لضم الإبر.", mnt: "تنظيف مسارات الخيوط والكروشيه من الوبر يومياً، وفحص منسوب الزيت." },
+{ id: 15, name: "ماكينة قص شريط كهربائي (البييه)", count: "العدد: 1 ماكينة", img: "images/strip_cutter.jpg", comp: "تجهيز وتقطيع شرائط البييه المستقيمة والورب بعروض منتظمة لأعمال التشطيب.", sop: "لف رول القماش بإحكام على الأسطوانة، وضبط مسطرة العرض المطلوب قبل التشغيل.", saf: "ارتداء القفاز المعدني الواقي عند التعامل مع السكين الدوارة، وفصل التيار فور الانتهاء.", mnt: "تنظيف سلاح القطع من خيوط القماش بعد كل استخدام، وتشحيم الأجزاء الميكانيكية." },
+{ id: 16, name: "ماكينة كي الأقمشة (مكواة بخار صناعية بالغلاية)", count: "العدد: 2 ماكينة", img: "images/steam_iron.jpg", comp: "الكي المرحلي أثناء التشغيل والكي النهائي للمنتجات الملبسية وفق بطاقة العناية.", sop: "فحص منسوب المياه في الغلاية، ضبط درجة الحرارة حسب القماش، واستخدام قطعة عازلة.", saf: "عدم لمس قاعدة المكواة أو مواسير البخار الساخنة، والتأكد من صمام الأمان، وفصل التيار.", mnt: "تفريغ وتنظيف الغلاية دورياً لمنع الترسبات الكلسية، وتنظيف قاعدة المكواة يومياً." },
+{ id: 17, name: "جهاز فحص الأقمشة (Fabric Inspector)", count: "العدد: 1 جهاز", img: "images/fabric_inspector.jpg", comp: "فحص جودة الأقمشة الخام قبل القص واكتشاف عيوب النسيج والصباغة وتحديدها.", sop: "تمرير القماش على لوح الإضاءة بسرعة منتظمة، ووضع علامات لاصقة عند أماكن العيوب.", saf: "عدم لمس الأسطوانات الدوارة أثناء لف القماش، والتأكد من سلامة توصيلات الإضاءة.", mnt: "تنظيف لوح الإضاءة الزجاجي بقطعة قماش ناعمة يومياً، وفحص شد السير والأسطوانات." }
+];
+
+const grid = document.getElementById('machinesGrid');
+
+function render(list) {
+  grid.innerHTML = '';
+  list.forEach(m => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const img = document.createElement('img');
+    img.src = m.img;
+    img.alt = m.name;
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    const top = document.createElement('div');
+    const row = document.createElement('div');
+    row.className = 'badges-row';
+    const b1 = document.createElement('span');
+    b1.className = 'badge-count';
+    b1.innerText = m.count;
+    const b2 = document.createElement('span');
+    b2.className = 'badge-status';
+    b2.innerText = '✔ تعمل بكفاءة';
+    row.appendChild(b1);
+    row.appendChild(b2);
+    const h3 = document.createElement('h3');
+    h3.innerText = m.name;
+    top.appendChild(row);
+    top.appendChild(h3);
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.innerText = 'عرض بطاقة الجودة والـ QR';
+    btn.onclick = () => openModal(m.id);
+    body.appendChild(top);
+    body.appendChild(btn);
+    card.appendChild(img);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function filterMachines() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  render(machines.filter(m => m.name.toLowerCase().includes(q) || m.comp.toLowerCase().includes(q)));
+}
+
+function openModal(id) {
+  const m = machines.find(item => item.id === id);
+  if (!m) return;
+  document.getElementById('mTitle').innerText = m.name;
+  document.getElementById('mCount').innerText = m.count;
+  document.getElementById('mImg').src = m.img;
+  document.getElementById('mComp').innerText = m.comp;
+  document.getElementById('mSop').innerText = m.sop;
+  document.getElementById('mSaf').innerText = m.saf;
+  document.getElementById('mMnt').innerText = m.mnt;
+  const shareUrl = window.location.origin + window.location.pathname + '?id=' + m.id;
+  document.getElementById('qrImg').src = ['https:/', 'https://qrserver.com'].join('/') + encodeURIComponent(shareUrl);
+  document.getElementById('machineModal').style.display = 'block';
+}
+
+function closeModal() {
+  document.getElementById('machineModal').style.display = 'none';
+}
+
+render(machines);
+
+window.onload = function() {
+  const id = parseInt(new URLSearchParams(window.location.search).get('id'));
+  if (id) openModal(id);
+};
+</script>
+</body>
+</html>
